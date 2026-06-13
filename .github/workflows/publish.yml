@@ -1,0 +1,39 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: none
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    # Only grant id-token in the job that actually publishes (security best practice)
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v4.1.4
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f525247833a641c6a8eb9c # v4.0.3
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # OIDC trusted publishing (no NPM_TOKEN needed)
+      # Requires "Trusted Publishing" configured on npm for shh-mcp
+      - name: Publish
+        run: npm publish --provenance --access public

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>shh • AI Secrets Manager — Project Plan</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    
+    :root {
+      --bg: #0a0a0a;
+      --card: #111111;
+      --accent: #22c55e;
+      --text: #ededed;
+      --muted: #888;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system_ui, sans-serif;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: -2px;
+    }
+    
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    
+    h1 {
+      font-size: 52px;
+      font-weight: 600;
+      margin: 16px 0 8px;
+      letter-spacing: -3px;
+    }
+    
+    .tagline {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    
+    .section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      border: 1px solid #222;
+    }
+    
+    h2 {
+      font-size: 24px;
+      margin-top: 0;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    
+    .card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #222;
+    }
+    
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+    
+    .flow-box {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .arrow {
+      color: var(--accent);
+      font-size: 24px;
+    }
+    
+    .badge {
+      display: inline-block;
+      background: #222;
+      color: var(--accent);
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #222;
+    }
+    
+    th {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .highlight {
+      background: #1a2a1a;
+      border-left: 4px solid var(--accent);
+    }
+    
+    .mono {
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+    }
+    
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 60px;
+    }
+    
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+    
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <span>shh</span>
+        <span class="logo-dot"></span>
+      </div>
+      <h1>AI Secrets Manager</h1>
+      <p class="tagline">Run commands with secrets via Kiro CLI without ever exposing values to the agent.</p>
+      <div style="margin-top: 20px;">
+        <span class="badge">TypeScript</span>
+        <span class="badge">Cross-platform</span>
+        <span class="badge">MCP stdio</span>
+      </div>
+    </header>
+
+    <!-- Problem & Guarantees -->
+    <div class="section">
+      <h2>🎯 The Problem</h2>
+      <p>Kiro CLI agents can leak API keys and secrets by including them in prompts, generated code, or logs. <strong>shh</strong> solves this by keeping secrets out of the agent's context entirely.</p>
+      
+      <div class="grid" style="margin-top: 24px;">
+        <div class="card">
+          <strong>Zero-knowledge to agents</strong><br>
+          <span style="color:#888">Agent never receives the actual secret value in any tool response.</span>
+        </div>
+        <div class="card">
+          <strong>Session unlock</strong><br>
+          <span style="color:#888">Master passphrase entered once per session. Secrets live only in RAM.</span>
+        </div>
+        <div class="card">
+          <strong>Local encrypted file</strong><br>
+          <span style="color:#888">~/.shh/vault — no database, no server, no cloud.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Architecture Flow -->
+    <div class="section">
+      <h2>🔄 How It Works</h2>
+      
+      <div class="flow">
+        <div class="flow-box">
+          <span>Kiro CLI Agent</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-box">
+          <span>MCP stdio</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-box highlight">
+          <span><strong>shh mcp serve</strong></span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-box">
+          <span>Child Process<br><small>secrets only here</small></span>
+        </div>
+      </div>
+      
+      <p style="text-align:center; color:#888; font-size:14px;">
+        The agent calls <code class="mono">run_with_secrets</code>. shh injects real values into the child environment only.<br>
+        Output (stdout/stderr/exit) is returned — secret strings never leave the trusted process.
+      </p>
+    </div>
+
+    <!-- MCP Tool -->
+    <div class="section">
+      <h2>🛠 MCP Tool: <code>run_with_secrets</code></h2>
+      
+      <table>
+        <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code>command</code></td>
+          <td>string</td>
+          <td>Executable or shell command</td>
+        </tr>
+        <tr>
+          <td><code>args</code></td>
+          <td>string[]</td>
+          <td>Arguments passed to the command</td>
+        </tr>
+        <tr>
+          <td><code>env</code></td>
+          <td>object</td>
+          <td>Map of <code>ENV_VAR → secretName</code> (e.g. <code>{"OPENAI_KEY":"prod_openai"}</code>)</td>
+        </tr>
+        <tr>
+          <td><code>shell</code></td>
+          <td>boolean \| 'cmd' \| 'powershell' \| 'sh' \| 'bash' \| 'zsh'</td>
+          <td>Shell mode for chaining (<code>&&</code>, <code>|</code>, etc.) or explicit shell choice</td>
+        </tr>
+        <tr>
+          <td><code>cwd</code></td>
+          <td>string (optional)</td>
+          <td>Working directory for the child process</td>
+        </tr>
+        <tr>
+          <td><code>timeoutMs</code></td>
+          <td>number (default 300000)</td>
+          <td>Maximum execution time</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Shell Options -->
+    <div class="section">
+      <h2>🐚 Shell Support (Cross-Platform)</h2>
+      <div class="grid">
+        <div class="card"><strong>cmd</strong><br>Windows Command Prompt</div>
+        <div class="card"><strong>powershell</strong><br>PowerShell (prefers pwsh)</div>
+        <div class="card"><strong>sh</strong><br>POSIX /bin/sh</div>
+        <div class="card"><strong>bash</strong><br>Bash shell</div>
+        <div class="card"><strong>zsh</strong><br>Zsh shell</div>
+        <div class="card"><strong>true / false</strong><br>OS default or direct exec</div>
+      </div>
+      <p style="margin-top:16px; font-size:14px; color:#888;">
+        Works on Windows, macOS, and Linux using Node's portable <code>child_process</code> APIs.
+      </p>
+    </div>
+
+    <!-- Encryption & Vault -->
+    <div class="section">
+      <h2>🔐 Vault &amp; Encryption</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>Location</strong><br>
+          <code class="mono">~/.shh/vault</code> (cross-platform via <code>os.homedir()</code>)
+        </div>
+        <div class="card">
+          <strong>Format</strong><br>
+          JSON envelope: <code class="mono">{version, salt, iv, authTag, ciphertext}</code>
+        </div>
+        <div class="card">
+          <strong>Encryption</strong><br>
+          AES-256-GCM + scrypt KDF (Node built-ins only)
+        </div>
+        <div class="card">
+          <strong>Session Model</strong><br>
+          Decrypted in RAM only while <code>mcp serve</code> process is alive
+        </div>
+      </div>
+    </div>
+
+    <!-- CLI Surface -->
+    <div class="section">
+      <h2>💻 CLI Commands</h2>
+      <table>
+        <tr><td><code>shh init</code></td><td>Create vault + set master passphrase</td></tr>
+        <tr><td><code>shh set NAME VALUE</code></td><td>Store a secret</td></tr>
+        <tr><td><code>shh list</code></td><td>List secret names (no values)</td></tr>
+        <tr><td><code>shh mcp serve</code></td><td>Start MCP stdio server for Kiro CLI</td></tr>
+      </table>
+    </div>
+
+    <!-- Implementation Status -->
+    <div class="section">
+      <h2>🚀 Implementation Status</h2>
+      <div class="status"><span class="dot"></span> <strong>Phase 1 complete:</strong> Project skeleton + design locked</div>
+      
+      <div style="margin-top: 24px; display: grid; gap: 12px;">
+        <div>✅ TypeScript + ESM project initialized</div>
+        <div>✅ Commander CLI skeleton (<code>init</code>, <code>set</code>, <code>list</code>, <code>mcp serve</code>)</div>
+        <div>✅ MCP SDK dependency added</div>
+        <div>✅ Full cross-platform design (Windows/macOS/Linux + explicit shells)</div>
+        <div>✅ Zero-knowledge security model defined</div>
+        
+        <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #222;">
+          <strong>Next steps:</strong><br>
+          1. Vault encryption module (AES-256-GCM + scrypt)<br>
+          2. MCP server + <code>run_with_secrets</code> handler with shell support<br>
+          3. Passphrase prompt + session unlock flow
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Built for Kiro CLI • Fully local • Zero secret leakage<br>
+      <span style="font-size:12px;">Plan generated • Jun 2026</span>
+    </div>
+  </div>
+</body>
+</html>
